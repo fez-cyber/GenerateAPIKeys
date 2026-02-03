@@ -15,7 +15,11 @@ DatabaseInitializer.Initialize(dbPath);
 builder.Services.AddSingleton(new ApiKeyRepository(dbPath));
 builder.Services.AddSingleton<ApiKeyService>();
 
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages(options =>
+{
+  //  options.Conventions.AuthorizePage("/Keys", "AdminOnly");
+});
+
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("AdminOnly", policy =>

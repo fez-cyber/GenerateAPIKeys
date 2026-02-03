@@ -3,11 +3,13 @@
 
 <h2>API Keys</h2>
 
-<form method="post">
-    <button asp-page-handler="Create">
-        Generate New Key
-    </button>
+<form method="post" asp-page="/Keys" asp-page-handler="Create">
+    @Html.AntiForgeryToken()
+    <button type="submit">Generate New Key</button>
 </form>
+
+
+
 
 @if (Model.NewlyCreatedKey != null)
 {

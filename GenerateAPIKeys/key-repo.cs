@@ -52,14 +52,15 @@ namespace GenerateAPIKeys
             {
                 yield return new ApiKeyEntity
                 {
-                    KeyId = r.GetString(0),
-                    KeyHash = (byte[])r["Hash"],
-                    Scopes = r.GetString(2),
-                    Status = r.GetInt32(3),
-                    CreatedUtc = DateTime.Parse(r.GetString(4)),
-                    ExpiresUtc = r.IsDBNull(5) ? null : DateTime.Parse(r.GetString(5)),
-                    Description = r.IsDBNull(7) ? null : r.GetString(7)
+                    KeyId = r.GetString(r.GetOrdinal("KeyId")),
+                    KeyHash = (byte[])r["KeyHash"],
+                    Scopes = r.GetString(r.GetOrdinal("Scopes")),
+                    Status = r.GetInt32(r.GetOrdinal("Status")),
+                    CreatedUtc = DateTime.Parse(r.GetString(r.GetOrdinal("CreatedUtc"))),
+                    ExpiresUtc = r.IsDBNull(r.GetOrdinal("ExpiresUtc")) ? null : DateTime.Parse(r.GetString(r.GetOrdinal("ExpiresUtc"))),
+                    Description = r.IsDBNull(r.GetOrdinal("Description")) ? null : r.GetString(r.GetOrdinal("Description"))
                 };
+
             }
         }
 
