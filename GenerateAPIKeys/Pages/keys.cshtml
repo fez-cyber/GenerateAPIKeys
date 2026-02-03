@@ -1,0 +1,52 @@
+﻿@page
+@model GenerateAPIKeys.Pages.KeysModel
+
+<h2>API Keys</h2>
+
+<form method="post">
+    <button asp-page-handler="Create">
+        Generate New Key
+    </button>
+</form>
+
+@if (Model.NewlyCreatedKey != null)
+{
+<div style="border:2px solid red; padding:10px; margin-top:15px;">
+    <strong>Copy this key now — it will not be shown again</strong>
+    <pre>@Model.NewlyCreatedKey.PlaintextKey</pre>
+</div>
+}
+
+<table border="1" cellpadding="6" style="margin-top:15px;">
+    <thead>
+        <tr>
+            <th>Key ID</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Last Used</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var key in Model.Keys)
+{
+        <tr>
+            <td>@key.KeyId</td>
+            <td>@(key.Status == 1 ? "Active" : "Revoked")</td>
+            <td>@key.CreatedUtc</td>
+            <td>@key.LastUsedUtc</td>
+            <td>
+                @if (key.Status == 1)
+            {
+                <form method="post" style="display:inline">
+                    <input type="hidden" name="keyId" value="@key.KeyId" />
+                    <button asp-page-handler="Revoke">
+                        Revoke
+                    </button>
+                </form>
+            }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
